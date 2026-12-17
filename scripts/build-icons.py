@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate SF Sweep app icons from one geometric source.
+"""Generate SF Curb Watch app icons from one geometric source.
 
 Parchment background (#eae8de) with the original street-line colors from the v1
 icon (public/icons/icon.svg before #18): green horizontals #2bd96b, red solid

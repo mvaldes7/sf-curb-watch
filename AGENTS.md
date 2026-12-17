@@ -8,7 +8,7 @@ If anything here conflicts with it, `instructions.md` wins.
 Follow this checklist whenever a work item (feature, bug fix or audit finding) is built, merged or deployed, so the records stay current for the next agent.
 
 - [ ] **Roadmap entry with a status.** Every work item has an entry in `ROADMAP.md` with a status, added in the same PR or before work starts. Keep that status current as the item moves: planned, in progress, in review, merged, then deployed or done. `ROADMAP.md` has no separate legend; its sections are the statuses: `## In progress`, `## Planned / backlog`, `## Shipped` and `## Decided against`. Mark "in review" or "merged, not deployed" inline on the entry, as existing entries do.
-- [ ] **Update `docs/DEPLOY.md` after a deploy.** SF Sweep is Cloudflare Pages by direct upload (no Git integration). Once an item is merged and deployed with Mike's OK, record in the `sf-sweep` Pages row of the "What already exists" table in `docs/DEPLOY.md`:
+- [ ] **Update `docs/DEPLOY.md` after a deploy.** SF Curb Watch is Cloudflare Pages by direct upload (no Git integration). Once an item is merged and deployed with Mike's OK, record in the `sf-sweep` Pages row of the "What already exists" table in `docs/DEPLOY.md`:
   - the production deployment ID,
   - the commit SHA that was deployed,
   - the date and time in PT,

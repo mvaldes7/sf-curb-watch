@@ -1,4 +1,4 @@
-# SF Sweep
+# SF Curb Watch
 
 Mobile-first PWA showing San Francisco street cleaning status for each side of every block.
 

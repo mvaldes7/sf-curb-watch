@@ -31,7 +31,7 @@ async function shot(view, withCar) {
   });
   if (withCar) {
     await ctx.addInitScript((car) => {
-      localStorage.setItem("sfsweep.car.v1", JSON.stringify(car));
+      localStorage.setItem("sf-curb-watch.car.v1", JSON.stringify(car));
     }, CAR);
   }
   const page = await ctx.newPage();

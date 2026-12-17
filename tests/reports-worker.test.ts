@@ -9,7 +9,7 @@ import { HEIC_PHOTO_ERROR } from "../workers/reports/src/exif";
 
 function req(path: string, init: RequestInit = {}, ip = "203.0.113.9"): Request {
   const headers = new Headers(init.headers);
-  if (!headers.has("origin")) headers.set("origin", "https://sf-sweep.pages.dev");
+  if (!headers.has("origin")) headers.set("origin", "https://sf-curb-watch.pages.dev");
   headers.set("cf-connecting-ip", ip);
   return new Request(`https://sf-sweep-reports.miggyman7.workers.dev${path}`, { ...init, headers });
 }
@@ -18,7 +18,7 @@ function env(over: Partial<Env> = {}): Env {
   return {
     DB: {} as D1Database,
     PHOTOS: {} as KVNamespace,
-    ALLOWED_ORIGIN: "https://sf-sweep.pages.dev,https://*.sf-sweep.pages.dev",
+    ALLOWED_ORIGIN: "https://sf-curb-watch.pages.dev,https://*.sf-curb-watch.pages.dev",
     TURNSTILE_SITE_KEY: "site",
     TURNSTILE_SECRET: "secret",
     REVIEW_TOKEN: "review-token-test",
@@ -110,7 +110,7 @@ async function postReports(fd: FormData, ip: string, init: RequestInit = {}): Pr
   const tmp = new Request("https://example.com/upload", { method: "POST", body: fd });
   const buf = await tmp.arrayBuffer();
   const headers = new Headers(init.headers);
-  if (!headers.has("origin")) headers.set("origin", "https://sf-sweep.pages.dev");
+  if (!headers.has("origin")) headers.set("origin", "https://sf-curb-watch.pages.dev");
   headers.set("cf-connecting-ip", ip);
   headers.set("content-type", tmp.headers.get("content-type") || "multipart/form-data");
   headers.set("content-length", String(buf.byteLength));
@@ -281,7 +281,7 @@ describe("submit with Turnstile enabled", () => {
 describe("POST /api/reports rate limiting", () => {
   it("returns 429 on the 6th request in the window, and when the binding denies", async () => {
     const ip = "198.51.100.21";
-    const headers = { origin: "https://sf-sweep.pages.dev", "cf-connecting-ip": ip };
+    const headers = { origin: "https://sf-curb-watch.pages.dev", "cf-connecting-ip": ip };
     const post = () => worker.fetch(req("/api/reports", { method: "POST", headers }, ip), env());
     const statuses: number[] = [];
     for (let i = 0; i < 6; i++) statuses.push((await post()).status);
@@ -367,7 +367,7 @@ describe("Content-Length", () => {
     const r = new Request("https://sf-sweep-reports.miggyman7.workers.dev/api/reports", {
       method: "POST",
       headers: {
-        origin: "https://sf-sweep.pages.dev",
+        origin: "https://sf-curb-watch.pages.dev",
         "content-type": "multipart/form-data; boundary=x",
         "cf-connecting-ip": "203.0.113.40",
       },
