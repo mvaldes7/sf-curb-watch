@@ -1,14 +1,15 @@
-# SF Sweep Roadmap
+# SF Curb Watch Roadmap
 
-SF Sweep is a mobile-first PWA that shows San Francisco street-cleaning status for each side of every block.
-Production: https://sf-sweep.pages.dev. The site is a static Cloudflare Pages app with an optional Web Push
+SF Curb Watch (formerly SF Sweep; the GitHub repo was renamed from `mvaldes7/sf-sweep` to
+`mvaldes7/sf-curb-watch` on Dec 16, 2026) is a mobile-first PWA that shows San Francisco street-cleaning status for each side of every block.
+Production: https://sf-sweep.pages.dev (the live Cloudflare Pages project is still named `sf-sweep`). The site is a static Cloudflare Pages app with an optional Web Push
 Worker; there is no user account.
 
 Sources for this file: merged PRs, GitHub issues, `docs/`, and recorded product decisions. Items whose status
 could not be confirmed are marked **(status unclear)**.
 
 Planned work lives in GitHub issues (and in the backlog below). Issue
-[#10](https://github.com/mvaldes7/sf-sweep/issues/10) was implemented in [#14](https://github.com/mvaldes7/sf-sweep/pull/14),
+[#10](https://github.com/mvaldes7/sf-curb-watch/issues/10) was implemented in [#14](https://github.com/mvaldes7/sf-curb-watch/pull/14),
 merged Nov 27, 2026 behind a default-off flag.
 
 ## Shipped
@@ -163,6 +164,7 @@ git merges.
 
 ## In progress
 
+- **Rename SF Sweep to SF Curb Watch (in-repo)** (in review, this PR): Mike chose the new name (Dec 16, 2026: 'Use "SF Curb Watch" (slug: sf-curb-watch)' and "Approve renaming the Plane project and GitHub repo now while Builder opens the in-repo rename PR (still ask separately before creating the new Cloudflare Pages project or deploying)"; relayed by Product Lead). Renames the app name in the UI metadata (`<title>`, Apple web app title, manifest `name` and `short_name`, 404 page), docs, `package.json`, comments, the .ics `PRODID`/UID and the service worker cache and notification tag. The parked car moves from the localStorage key `sfsweep.car.v1` to `sf-curb-watch.car.v1` through a migration that runs on load and never overwrites newer data. After a later approval the same day (Mike: "Approve creating the free Cloudflare Pages project sf-curb-watch now and having Builder update wrangler.toml and Worker ALLOWED_ORIGIN to sf-curb-watch.pages.dev in the PR (keep existing D1/KV/Worker names; ask separately before deploying or deleting sf-sweep Pages)"; relayed by Product Lead), root `wrangler.toml` `name` became `sf-curb-watch` and the Worker `ALLOWED_ORIGIN` values now allow `sf-curb-watch.pages.dev`. Product Lead reports the free Pages project `sf-curb-watch` was created Dec 16, 2026 with zero deployments. The `sf-sweep.pages.dev` site stays live until Mike approves the new deploy and decommission; the Worker names, D1 and KV names are unchanged. Once the Workers are deployed with the new `ALLOWED_ORIGIN`, the old `sf-sweep.pages.dev` frontend will fail CORS. See `docs/DEPLOY.md`. Not merged or deployed.
 - **Agent rules: roadmap and deploy log after a work item ships** (in review, this PR): adds the "After a work item ships: roadmap and deploy log" checklist to `AGENTS.md` and a pointer in `CLAUDE.md`, so agents keep `ROADMAP.md` statuses current and log each production Pages deploy in `docs/DEPLOY.md` and here. Mike: "yes" (to adding the same rules to the other app repos; relayed by Product Lead). Docs only.
 
 ## Planned / backlog

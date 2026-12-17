@@ -40,7 +40,7 @@ async function visibleBox(page: Page, sel: string): Promise<Box | null> {
 async function openPlan(page: Page, withCar: boolean) {
   if (withCar) {
     await page.addInitScript((car) => {
-      localStorage.setItem('sfsweep.car.v1', JSON.stringify(car));
+      localStorage.setItem('sf-curb-watch.car.v1', JSON.stringify(car));
     }, CAR);
   }
   await page.goto('/');

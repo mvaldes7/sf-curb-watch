@@ -49,7 +49,7 @@ function fakeDb(opts: { failDelete?: boolean; count?: number } = {}) {
   });
   return { db: { prepare: (sql: string) => stmt(sql) } as unknown as D1Database, rows, log };
 }
-const envWith = (db: D1Database): Env => ({ DB: db, ALLOWED_ORIGIN: "https://sf-sweep.pages.dev,https://*.sf-sweep.pages.dev", VAPID_SUBJECT: "", VAPID_PUBLIC_KEY: "", VAPID_PRIVATE_KEY: "" });
+const envWith = (db: D1Database): Env => ({ DB: db, ALLOWED_ORIGIN: "https://sf-curb-watch.pages.dev,https://*.sf-curb-watch.pages.dev", VAPID_SUBJECT: "", VAPID_PUBLIC_KEY: "", VAPID_PRIVATE_KEY: "" });
 const row = (endpoint: string, fire_at: number): Row => ({ endpoint, subscription: "{}", cnn: "1", side: "L", lat: 37.7, lng: -122.4, fire_at, created_at: 1 });
 
 describe("push endpoint allowlist (SSRF)", () => {
@@ -84,12 +84,12 @@ describe("validation", () => {
 });
 
 describe("origins", () => {
-  const A = "https://sf-sweep.pages.dev,https://*.sf-sweep.pages.dev";
+  const A = "https://sf-curb-watch.pages.dev,https://*.sf-curb-watch.pages.dev";
   it("matches exact and proper subdomains, https only", () => {
-    expect(originAllowed("https://sf-sweep.pages.dev", A)).toBe(true);
-    expect(originAllowed("https://feat-v1.sf-sweep.pages.dev", A)).toBe(true);
-    expect(originAllowed("http://feat-v1.sf-sweep.pages.dev", A)).toBe(false);
-    expect(originAllowed("https://evilsf-sweep.pages.dev", A)).toBe(false);
+    expect(originAllowed("https://sf-curb-watch.pages.dev", A)).toBe(true);
+    expect(originAllowed("https://feat-v1.sf-curb-watch.pages.dev", A)).toBe(true);
+    expect(originAllowed("http://feat-v1.sf-curb-watch.pages.dev", A)).toBe(false);
+    expect(originAllowed("https://evilsf-curb-watch.pages.dev", A)).toBe(false);
     expect(originAllowed("http://localhost:5173", A)).toBe(false);
     expect(originAllowed(null, A)).toBe(false);
   });
@@ -97,7 +97,7 @@ describe("origins", () => {
 
 describe("request limits", () => {
   const put = (body: string, headers: Record<string, string> = {}) => new Request("https://w.dev/api/spot", {
-    method: "PUT", body, headers: { origin: "https://sf-sweep.pages.dev", "content-type": "application/json", ...headers },
+    method: "PUT", body, headers: { origin: "https://sf-curb-watch.pages.dev", "content-type": "application/json", ...headers },
   });
   it("rejects bodies over 4KB by header and by streamed size", async () => {
     await expect(readJsonCapped(put("{}", { "content-length": "9999" }))).rejects.toThrow(/too large/);
@@ -118,7 +118,7 @@ describe("request limits", () => {
   it("OPTIONS preflight: 204 for allowed origin, 403 otherwise", async () => {
     const env = envWith(fakeDb().db);
     const pre = (o: string) => new Request("https://w.dev/api/spot", { method: "OPTIONS", headers: { origin: o } });
-    expect((await worker.fetch(pre("https://sf-sweep.pages.dev"), env)).status).toBe(204);
+    expect((await worker.fetch(pre("https://sf-curb-watch.pages.dev"), env)).status).toBe(204);
     expect((await worker.fetch(pre("https://evil.example"), env)).status).toBe(403);
   });
   it("rate limits /api/* via the binding when present", async () => {

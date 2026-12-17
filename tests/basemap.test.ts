@@ -21,8 +21,8 @@ describe("basemap style builder", () => {
     expect(lum(BASEMAP_COLORS.label)).toBeLessThan(lum(BASEMAP_COLORS.earth) - 0.3);
   });
   it("defaults to static z/x/y tiles resolved against the origin (Pages has no 206 range support)", () => {
-    const s = basemapSource("/data/basemap/{z}/{x}/{y}.mvt", "https://sf-sweep.pages.dev") as { tiles: string[]; maxzoom: number };
-    expect(s.tiles).toEqual(["https://sf-sweep.pages.dev/data/basemap/{z}/{x}/{y}.mvt"]);
+    const s = basemapSource("/data/basemap/{z}/{x}/{y}.mvt", "https://sf-curb-watch.pages.dev") as { tiles: string[]; maxzoom: number };
+    expect(s.tiles).toEqual(["https://sf-curb-watch.pages.dev/data/basemap/{z}/{x}/{y}.mvt"]);
     expect(s.maxzoom).toBe(15);
   });
   it("source uses the pmtiles protocol with attribution", () => {

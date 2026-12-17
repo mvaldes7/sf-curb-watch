@@ -1,5 +1,5 @@
-// SF Sweep service worker: app-shell cache + Web Push display.
-const CACHE = "sfsweep-v1";
+// SF Curb Watch service worker: app-shell cache + Web Push display.
+const CACHE = "sf-curb-watch-v1";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -21,7 +21,7 @@ self.addEventListener("push", (e) => {
   try { data = e.data ? e.data.json() : {}; } catch { data = {}; }
   const title = data.title || "Street cleaning soon";
   const body = data.body || "Sweeping starts on your parked side within about an hour. Move your car.";
-  e.waitUntil(self.registration.showNotification(title, { body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", tag: "sfsweep-car" }));
+  e.waitUntil(self.registration.showNotification(title, { body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", tag: "sf-curb-watch-car" }));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

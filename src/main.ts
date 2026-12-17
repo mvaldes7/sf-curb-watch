@@ -28,7 +28,7 @@ import {
 } from "./lib/schedule";
 import { buildIcs } from "./lib/ics";
 import { drawStatusIcons } from "./icons";
-import { loadCar, saveCar, clearCar, type Car } from "./lib/car";
+import { loadCar, saveCar, clearCar, migrateStorage, type Car } from "./lib/car";
 import { alertStatus, legendItems, sideLabel } from "./lib/labels";
 import { clockFor, sortByWeekday } from "./lib/tickettimes";
 import { enablePush, disablePush, pushSupported } from "./push";
@@ -753,6 +753,7 @@ trackHeight($("car"), document.documentElement, "--car-h", window.ResizeObserver
 trackHeight($("attrib"), document.documentElement, "--attrib-h", window.ResizeObserver);
 trackHeight(document.querySelector(".top")!, document.documentElement, "--top-h", window.ResizeObserver);
 bindMapViewport(map, map.getContainer(), { RO: window.ResizeObserver });
+migrateStorage();
 function boot() {
   store.init().then(() => {
     q.disabled = false;

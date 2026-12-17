@@ -1,6 +1,6 @@
 {
-  "name": "SF Sweep",
-  "short_name": "SF Sweep",
+  "name": "SF Curb Watch",
+  "short_name": "SF Curb Watch",
   "description": "San Francisco street cleaning by side of street",
   "start_url": "/",
   "display": "standalone",

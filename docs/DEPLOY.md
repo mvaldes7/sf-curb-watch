@@ -2,12 +2,52 @@
 
 Everything here fits the Cloudflare free plan. Do not enable Workers Paid, custom domains or any paid add-on.
 
+## App name and live Cloudflare identifiers
+
+The app was renamed from SF Sweep to **SF Curb Watch** (repo `mvaldes7/sf-curb-watch`) on Dec 16, 2026.
+
+Mike approved creating the new free Pages project and updating the repo configs (Dec 16, 2026: "Approve creating
+the free Cloudflare Pages project sf-curb-watch now and having Builder update wrangler.toml and Worker
+ALLOWED_ORIGIN to sf-curb-watch.pages.dev in the PR (keep existing D1/KV/Worker names; ask separately before
+deploying or deleting sf-sweep Pages)"; relayed by Product Lead). Product Lead reports that the free Pages project
+`sf-curb-watch` (https://sf-curb-watch.pages.dev, production branch `main`, direct upload) was created on
+Dec 16, 2026 with zero deployments. Nothing has been deployed to it.
+
+**https://sf-sweep.pages.dev stays live** until Mike separately approves the first deploy to `sf-curb-watch` and
+the decommission of the `sf-sweep` Pages project.
+
+Changed in the rename:
+
+- Root `wrangler.toml` `name` is now `sf-curb-watch`.
+- `ALLOWED_ORIGIN` in `worker/wrangler.toml` and `workers/reports/wrangler.toml` (production and `[env.dev.vars]`,
+  which keeps `,http://localhost:5173`) is now `https://sf-curb-watch.pages.dev,https://*.sf-curb-watch.pages.dev`.
+  This only takes effect when each Worker is next deployed, which needs Mike's own OK.
+
+**CORS risk:** once the `sf-sweep-alerts` or `sf-sweep-reports` Worker is deployed with the new `ALLOWED_ORIGIN`,
+requests from the still-live https://sf-sweep.pages.dev frontend are no longer allowed and fail CORS (push alert
+subscribe and update calls, and photo reports if enabled). Plan the Worker deploys together with the move to
+`sf-curb-watch.pages.dev`, or allow both origins during the transition, if Mike wants the old site to keep working.
+
+These infrastructure identifiers keep their `sf-sweep` names on purpose:
+
+- Pages project `sf-sweep`, production https://sf-sweep.pages.dev, preview https://feat-v1.sf-sweep.pages.dev,
+  and older deployment URLs such as https://800eb8a5.sf-sweep.pages.dev. The deploy commands below and
+  `pnpm deploy:preview` still pass `--project-name sf-sweep`, so they still target the live project.
+- Worker `sf-sweep-alerts` (https://sf-sweep-alerts.miggyman7.workers.dev) and its D1 database `sf-sweep`
+  (`worker/wrangler.toml`).
+- Worker `sf-sweep-reports` (https://sf-sweep-reports.miggyman7.workers.dev), its D1 database `sf-sweep-reports`
+  and the KV namespace `sf-sweep-sign-photos` (`workers/reports/`, `docs/PHOTO-REPORTS.md`).
+- `workers/reports/wrangler.stub.toml` (the live 503 placeholder config) still lists `sf-sweep.pages.dev` in
+  `ALLOWED_ORIGIN`; it was not in the approved change.
+- The `VITE_API_BASE` / `VITE_REPORTS_API_BASE` Worker URLs in `.env.example`.
+
 ## What already exists (created 2026-11-02 via the Cloudflare API)
 
 | Resource | Type | ID / URL | State |
 | --- | --- | --- | --- |
 | `sf-sweep` | D1 database | `6e39009c-f6fa-4e1f-837a-b866fcdd189c` | created, `worker/schema.sql` applied |
 | `sf-sweep` | Pages project | https://sf-sweep.pages.dev (preview: https://feat-v1.sf-sweep.pages.dev) | created 2026-11-02, production branch main; production deployed 4b82f366-7212-4e54-92ec-4e2d85a94396 from 3051922815b25f0a16f807cd4685b326d4326abd on Dec 3, 2026, 11:24 PM PT (rollback: 96e05556-bf9b-44b5-9d12-cd517c1891ed, previous production, from 3e1e0237) |
+| `sf-curb-watch` | Pages project | https://sf-curb-watch.pages.dev | reported by Product Lead as created Dec 16, 2026 (free, production branch main, direct upload), zero deployments; not live yet |
 | `sf-sweep-alerts` | Worker | https://sf-sweep-alerts.miggyman7.workers.dev | uploaded with D1 binding, vars and the `VAPID_PRIVATE_KEY` secret; cron `* * * * *` set; `/api/health` ok |
 
 

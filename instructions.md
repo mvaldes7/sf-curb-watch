@@ -1,4 +1,4 @@
-# SF Sweep contributor instructions
+# SF Curb Watch contributor instructions
 
 This file is the source of truth for anyone working in this repo, human or AI: builders, reviewers and any tool
 that reads or changes the code.
@@ -11,7 +11,7 @@ notice it, and say so in the PR description. Mark anything you add but cannot ve
 
 ## 1. What it is
 
-SF Sweep is a mobile-first PWA that shows San Francisco street-cleaning status for each side of every block.
+SF Curb Watch (formerly SF Sweep) is a mobile-first PWA that shows San Francisco street-cleaning status for each side of every block.
 Production: https://sf-sweep.pages.dev.
 
 - Live mode with a 6 hour timelapse, and Plan mode with day chips (Today, All, Mon-Sun).

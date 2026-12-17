@@ -1,4 +1,4 @@
 # Cloudflare Pages project for the PWA (static build output).
-name = "sf-sweep"
+name = "sf-curb-watch"
 pages_build_output_dir = "dist"
 compatibility_date = "2025-06-01"

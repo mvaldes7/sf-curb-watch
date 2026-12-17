@@ -7,7 +7,7 @@ compatibility_date = "2025-06-01"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGIN = "https://sf-sweep.pages.dev,https://*.sf-sweep.pages.dev"
+ALLOWED_ORIGIN = "https://sf-curb-watch.pages.dev,https://*.sf-curb-watch.pages.dev"
 # Optional public Turnstile site key (not the secret). Off in v1; leave empty to skip verification.
 TURNSTILE_SITE_KEY = ""
 
@@ -29,7 +29,7 @@ simple = { limit = 5, period = 60 }
 # Local development only: `npx wrangler dev --env dev` from this directory.
 [env.dev]
 [env.dev.vars]
-ALLOWED_ORIGIN = "https://sf-sweep.pages.dev,https://*.sf-sweep.pages.dev,http://localhost:5173"
+ALLOWED_ORIGIN = "https://sf-curb-watch.pages.dev,https://*.sf-curb-watch.pages.dev,http://localhost:5173"
 # Optional public Turnstile site key (not the secret). Off in v1; leave empty to skip verification.
 TURNSTILE_SITE_KEY = ""
 
