@@ -6,6 +6,8 @@ that reads or changes the code.
 Related docs: `ROADMAP.md` (what shipped and what is planned), `README.md` (product overview and local commands),
 `docs/DEPLOY.md` (Cloudflare resources, deploy and recovery), `docs/DATA.md` (data pipeline and assumptions).
 
+Before any UI work, read DESIGN.md and apply the web-interface-guidelines and make-interfaces-feel-better skills; note both in the PR body.
+
 Precedence: if this file, another doc, or the code disagree, the code wins. Fix the doc in the same PR as you
 notice it, and say so in the PR description. Mark anything you add but cannot verify as **(unclear)**.
 
@@ -130,10 +132,7 @@ These are Mike's decisions; change them only on his say-so.
 
 ## 6. Design rules
 
-- Phone first. The Playwright `iphone-width` project is 390x844.
-- No emoji in the UI. `pnpm lint` runs `scripts/check-no-emoji.mjs` on tracked text files.
-- Dark map by default; light mode follows the system setting (`src/style.css`).
-- Every status color also has a shape and a text label, so color is not the only signal.
+See [DESIGN.md](DESIGN.md).
 
 ## 7. Security and privacy
 
