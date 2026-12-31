@@ -193,6 +193,14 @@ GitHub issues hold the backlog.
 - An optional ruleset on `main` (required checks, no direct pushes). The repo currently has no rulesets and
   `main` is not branch-protected.
 
+### Design fixes from DESIGN.md (Dec 30, 2026)
+
+- **Define consistent type, spacing and radius scales** (Planned). `src/style.css` has no type, spacing or radius scale. Font sizes are set per selector from 9px to 30px, including 12.5px; gaps range from 2px to 14px, including 7px; radii are 3, 8, 12, 14, 16, 20 and 999px. Define shared tokens and move these rules onto them. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
+- **Replace hard-coded colors with color tokens** (Planned). `PALETTE` in `src/main.ts` repeats several colors from `:root` in `src/style.css`, such as `#eae8de` (`--bg`) and `#005e5a` (`--accent`), and `BASEMAP_COLORS` in `src/lib/basemap.ts` also defines map colors directly. The legend swatch `.lg.soon .sw` uses `rgba(122, 86, 0, 0.35)`. Use one source for these colors and link map code to CSS tokens where possible. Preserve the intentional SFMTA street sign colors and the app icon colors Mike chose. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
+- **Increase controls under 44px to at least 44px** (Planned). The attribution footer links (`.attrib a`) use 9px text with a line height of 1.5, giving a text line of 13.5px, and have no declared minimum size. Give these links a hit area of at least 44px while keeping the attribution footer visible and uncovered. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
 ## Decided against
 
 - A dark theme. The app is light-only in the Curb Watch parchment look (Mike, Dec 3, 2026: "go light-on").

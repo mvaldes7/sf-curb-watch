@@ -20,7 +20,11 @@ uppercase, and some status text is lowercase (for example "sweeping now, until .
 ## Theme
 
 There is only one theme: light. Mike chose it on Dec 3, 2026 ("go light-on"), and `ROADMAP.md` lists a dark theme
-under Decided against. `src/style.css` sets `color-scheme: light`; `index.html` and `public/404.html` set the
+under Decided against.
+Mike reaffirmed this decision: "curb watch should remain light only. Add all other feedback as roadmap fixes"
+(Dec 30, 2026, relayed by Product Lead).
+
+`src/style.css` sets `color-scheme: light`; `index.html` and `public/404.html` set the
 light color scheme and theme color `#eae8de`. `public/manifest.webmanifest` uses `#eae8de` for both
 `theme_color` and `background_color`.
 
