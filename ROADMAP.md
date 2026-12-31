@@ -168,7 +168,7 @@ git merges.
 
 ### Design documentation (Dec 30, 2026)
 
-- **Document the current design system in DESIGN.md** (Done, this PR): records the existing colors, typography, layout, components, motion and accessibility from code, and moves the design rules from `instructions.md` into `DESIGN.md`. The Refero Styles reference is left for Mike to choose. Docs only.
+- **Document the current design system in DESIGN.md** (Done, this PR): records the existing colors, typography, layout, components, motion and accessibility from code, and moves the design rules from `instructions.md` into `DESIGN.md`. Visual reference recorded in `DESIGN.md`: Adaline (Dec 30, 2026). Docs only.
 
 ## In progress
 

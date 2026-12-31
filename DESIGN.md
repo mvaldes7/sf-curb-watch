@@ -250,7 +250,11 @@ These are recorded as found; this document does not change the code.
 ## Reference
 
 - Use [Refero Styles](https://styles.refero.design/) to pick a visual reference.
-- Chosen reference: **Not chosen yet (Mike's decision)**.
+- Chosen reference: [Adaline](https://styles.refero.design/style/312423bf-72ea-42fb-b8f5-ab0104e778f3)
+
+  - Mike: "for curb watch I like adaline." (Dec 30, 2026, relayed by Product Lead).
+  - The app stays light-only.
+  - Use this reference only as a visual guide. Keep the existing tokens and don't copy values from Refero.
 
 Existing references that the current design already comes from:
 
@@ -258,12 +262,3 @@ Existing references that the current design already comes from:
   styling (recorded in [ROADMAP.md](ROADMAP.md#curb-watch-restyle-and-lazy-sweep-chunks-dec-3-2026)).
 - [Layout screenshots](docs/layout-shots/README.md), before and after the mobile overlap fix.
 - [Icon previews](docs/icon-shots/README.md) and the [app icon](public/icons/icon.svg).
-
-## External references
-
-Refero Styles suggestions from Researcher, relayed by Product Lead, Dec 30, 2026. These are candidates waiting for Mike's pick. Use them only as visual references; don't copy tokens, values or other details from them.
-
-- Perplexity AI: https://styles.refero.design/style/81afaa5c-73ac-4ef4-9a99-296da325ea6c (moderate fit)
-- Adaline: https://styles.refero.design/style/312423bf-72ea-42fb-b8f5-ab0104e778f3 (runner-up)
-
-The app stays light-only.
