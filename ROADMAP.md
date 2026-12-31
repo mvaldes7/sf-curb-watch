@@ -166,6 +166,10 @@ git merges.
 
 - **Single-PR roadmap and deploy-log workflow** (Done, this PR): updates the "After a work item ships: roadmap and deploy log" checklist in `AGENTS.md`. Completed items are marked Done directly in the feature PR's `ROADMAP.md`, instead of "in review" followed by a second PR, so merging syncs Plane to Done. Production deploy-log entries are folded into the next regular PR instead of a standalone deploy-log PR after every deploy, and no second follow-up PR is opened just to flip statuses or log a deploy. Mike: "just go ahead and create a PR to update all the projects now" (Dec 19, 2026, relayed by Product Lead). Docs only.
 
+### Design documentation (Dec 30, 2026)
+
+- **Document the current design system in DESIGN.md** (Done, this PR): records the existing colors, typography, layout, components, motion and accessibility from code, and moves the design rules from `instructions.md` into `DESIGN.md`. Visual reference recorded in `DESIGN.md`: Adaline (Dec 30, 2026). Docs only.
+
 ## In progress
 
 - **Rename SF Sweep to SF Curb Watch (in-repo)** (in review, this PR): Mike chose the new name (Dec 16, 2026: 'Use "SF Curb Watch" (slug: sf-curb-watch)' and "Approve renaming the Plane project and GitHub repo now while Builder opens the in-repo rename PR (still ask separately before creating the new Cloudflare Pages project or deploying)"; relayed by Product Lead). Renames the app name in the UI metadata (`<title>`, Apple web app title, manifest `name` and `short_name`, 404 page), docs, `package.json`, comments, the .ics `PRODID`/UID and the service worker cache and notification tag. The parked car moves from the localStorage key `sfsweep.car.v1` to `sf-curb-watch.car.v1` through a migration that runs on load and never overwrites newer data. After a later approval the same day (Mike: "Approve creating the free Cloudflare Pages project sf-curb-watch now and having Builder update wrangler.toml and Worker ALLOWED_ORIGIN to sf-curb-watch.pages.dev in the PR (keep existing D1/KV/Worker names; ask separately before deploying or deleting sf-sweep Pages)"; relayed by Product Lead), root `wrangler.toml` `name` became `sf-curb-watch` and the Worker `ALLOWED_ORIGIN` values now allow `sf-curb-watch.pages.dev`. Product Lead reports the free Pages project `sf-curb-watch` was created Dec 16, 2026 with zero deployments. The `sf-sweep.pages.dev` site stays live until Mike approves the new deploy and decommission; the Worker names, D1 and KV names are unchanged. Once the Workers are deployed with the new `ALLOWED_ORIGIN`, the old `sf-sweep.pages.dev` frontend will fail CORS. See `docs/DEPLOY.md`. Not merged or deployed.
@@ -188,6 +192,14 @@ GitHub issues hold the backlog.
   2-hour green-to-yellow-to-red color ramp, and a 35° map tilt. Each is a product change, not a style token.
 - An optional ruleset on `main` (required checks, no direct pushes). The repo currently has no rulesets and
   `main` is not branch-protected.
+
+### Design fixes from DESIGN.md (Dec 30, 2026)
+
+- **Define consistent type, spacing and radius scales** (Planned). `src/style.css` has no type, spacing or radius scale. Font sizes are set per selector from 9px to 30px, including 12.5px; gaps range from 2px to 14px, including 7px; radii are 3, 8, 12, 14, 16, 20 and 999px. Define shared tokens and move these rules onto them. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
+- **Replace hard-coded colors with color tokens** (Planned). `PALETTE` in `src/main.ts` repeats several colors from `:root` in `src/style.css`, such as `#eae8de` (`--bg`) and `#005e5a` (`--accent`), and `BASEMAP_COLORS` in `src/lib/basemap.ts` also defines map colors directly. The legend swatch `.lg.soon .sw` uses `rgba(122, 86, 0, 0.35)`. Use one source for these colors and link map code to CSS tokens where possible. Preserve the intentional SFMTA street sign colors and the app icon colors Mike chose. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
+
+- **Increase controls under 44px to at least 44px** (Planned). The attribution footer links (`.attrib a`) use 9px text with a line height of 1.5, giving a text line of 13.5px, and have no declared minimum size. Give these links a hit area of at least 44px while keeping the attribution footer visible and uncovered. See `DESIGN.md`. Mike: "curb watch should remain light only. Add all other feedback as roadmap fixes" (Dec 30, 2026, relayed by Product Lead).
 
 ## Decided against
 
